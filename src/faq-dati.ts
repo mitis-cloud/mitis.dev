@@ -85,7 +85,7 @@ const it: Gruppo[] = [
       {
         id: 'nda',
         q: 'Firmate un accordo di riservatezza?',
-        a: 'Sì. È il motivo per cui il caso bancario che raccontiamo non riporta il nome del cliente.',
+        a: 'Sì. Con o senza accordo, non pubblichiamo il nome di un cliente accanto ai suoi numeri se non ci dà il consenso. È il motivo per cui il caso bancario che raccontiamo non riporta il nome.',
       },
       {
         id: 'regolato',
@@ -178,7 +178,7 @@ const en: Gruppo[] = [
       {
         id: 'nda',
         q: 'Do you sign a confidentiality agreement?',
-        a: 'Yes. It is why the banking case we describe does not name the client.',
+        a: 'Yes. With or without one, we do not publish a client’s name next to their numbers unless they consent. It is why the banking case we describe does not name the client.',
       },
       {
         id: 'regolato',
