@@ -1,15 +1,15 @@
 ---
 import { linguaDi, via } from '../i18n';
+import Freccia from './Freccia.astro';
 
 interface Props {
   briciola: string;
-  occhiello: string;
   titolo: string;
   sommario: string;
-  foto?: 'acciaio' | 'cavi' | 'ponte';
+  disegno: 'cloud' | 'finops' | 'kubernetes' | 'devops' | 'codice' | 'messaggi';
   azione?: boolean;
 }
-const { briciola, occhiello, titolo, sommario, foto = 'acciaio', azione = true } = Astro.props;
+const { briciola, titolo, sommario, disegno, azione = true } = Astro.props;
 const l = linguaDi(Astro.url.pathname);
 const t = {
   it: { cta: 'Prenota una chiamata', percorso: 'Percorso' },
@@ -17,32 +17,33 @@ const t = {
 }[l];
 ---
 
-<header class="buio relative isolate overflow-hidden">
-  <img
-    src={`/img/${foto}.webp`}
-    srcset={`/img/${foto}-1200.webp 1200w, /img/${foto}.webp 2400w`}
-    sizes="100vw"
-    alt=""
-    width="2400"
-    height="1600"
-    fetchpriority="high"
-    class:list={['absolute inset-0 -z-10 h-full w-full object-cover', foto === 'cavi' ? 'object-[50%_40%]' : 'object-[70%_50%]']}
-  />
-  <div class="absolute inset-0 -z-10 bg-linear-to-r from-notte from-20% via-notte/80 via-50% to-notte/20 max-md:via-notte/85 max-md:to-notte/65"></div>
-  <div class="contenitore pt-32 pb-16 md:pt-40 md:pb-24">
-    <nav aria-label={t.percorso} class="text-nota text-white/70">
-      <a href={via(l, '/')} class="hover:text-white">mitis</a>
-      <span class="mx-2" aria-hidden="true">/</span>
-      <span aria-current="page" class="text-white">{briciola}</span>
-    </nav>
-    <h1 class="mt-8 max-w-[20ch] text-h1">{titolo}</h1>
-    <p class="mt-6 max-w-[52ch] text-l text-white/90">{sommario}</p>
-    {
-      azione && (
-        <p class="mt-8">
-          <a href={via(l, '/contatti')} class="btn btn-primario">{t.cta}</a>
-        </p>
-      )
-    }
+<header class="chiaro overflow-clip border-b border-filo">
+  <div class="contenitore grid items-center gap-12 py-12 md:grid-cols-[1.55fr_1fr] md:py-19 lg:gap-20">
+    <div>
+      <nav aria-label={t.percorso} class="etichetta">
+        <a href={via(l, '/')} class="hover:text-accento">mitis</a>
+        <span class="mx-2 opacity-60" aria-hidden="true">/</span>
+        <span aria-current="page" class="text-accento">{briciola}</span>
+      </nav>
+      <h1 class="mt-6 text-h1">{titolo}</h1>
+      <p class="mt-6 max-w-[52ch] text-lg text-tenue lg:text-l">{sommario}</p>
+      <slot />
+      {azione && (
+        <a href={via(l, '/contatti')} class="btn btn-primario mt-8">{t.cta} <Freccia /></a>
+      )}
+    </div>
+    <div class="disegno relative max-md:hidden">
+      <img src={`/img/${disegno}.svg`} alt="" width="460" height="340" class="relative w-full" />
+    </div>
   </div>
 </header>
+
+<style>
+  .disegno::before {
+    content: "";
+    position: absolute;
+    inset: -35%;
+    background: radial-gradient(#bdc9e6 0.9px, transparent 1px) center / 20px 20px;
+    mask-image: radial-gradient(ellipse, black, transparent 68%);
+  }
+</style>

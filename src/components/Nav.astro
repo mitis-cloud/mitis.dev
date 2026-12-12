@@ -1,115 +1,93 @@
 ---
 import Wordmark from './Wordmark.astro';
+import Freccia from './Freccia.astro';
 import { alternati, linguaDi, via } from '../i18n';
 
 const percorso = Astro.url.pathname.replace(/\/$/, '') || '/';
 const l = linguaDi(percorso);
 const alt = alternati(percorso) ?? { it: '/', en: '/en/' };
-
-const testi = {
-  it: {
-    links: [
-      { href: '/servizi', label: 'Servizi', sotto: ['/finops', '/kubernetes', '/devops'] },
-      { href: '/risultati', label: 'Risultati', sotto: ['/open-source'] },
-      { href: '/metodo', label: 'Come lavoriamo', sotto: ['/faq'] },
-      { href: '/chi-siamo', label: 'Chi siamo', sotto: [] },
-    ],
-    cta: 'Prenota una chiamata',
-    ctaBreve: 'Contatti',
-    home: 'mitis, pagina iniziale',
-    principale: 'Principale',
-    menu: 'Menu',
-    lingua: 'Lingua',
-  },
-  en: {
-    links: [
-      { href: '/servizi', label: 'Services', sotto: ['/finops', '/kubernetes', '/devops'] },
-      { href: '/risultati', label: 'Results', sotto: ['/open-source'] },
-      { href: '/metodo', label: 'How we work', sotto: ['/faq'] },
-      { href: '/chi-siamo', label: 'About', sotto: [] },
-    ],
-    cta: 'Book a call',
-    ctaBreve: 'Contact',
-    home: 'mitis, home page',
-    principale: 'Main',
-    menu: 'Menu',
-    lingua: 'Language',
-  },
+const links = [
+  { href: '/servizi', it: 'Servizi', en: 'Services' },
+  { href: '/risultati', it: 'Risultati', en: 'Results' },
+  { href: '/metodo', it: 'Metodo', en: 'Method' },
+  { href: '/chi-siamo', it: 'Chi siamo', en: 'About' },
+  { href: '/open-source', it: 'Open source', en: 'Open source' },
+];
+const parti = ['/finops', '/kubernetes', '/devops'];
+const inServizi = parti.some((h) => percorso === via(l, h));
+const t = {
+  it: { cta: 'Parliamone', home: 'mitis, pagina iniziale', nav: 'Principale', lingua: 'Lingua' },
+  en: { cta: 'Let’s talk', home: 'mitis, home page', nav: 'Main', lingua: 'Language' },
 }[l];
-
-const attivo = (li: { href: string; sotto: string[] }) =>
-  [li.href, ...li.sotto].some((h) => percorso === via(l, h));
 ---
 
-<header class="buio absolute inset-x-0 top-0 z-40 !bg-transparent">
-  <nav class="contenitore flex h-[4.5rem] items-center justify-between gap-6" aria-label={testi.principale}>
-    <a href={via(l, '/')} class="text-[1.625rem] leading-none" aria-label={testi.home}>
+<header class="relative z-40 border-b border-filo bg-superficie">
+  <nav class="contenitore flex h-[4.25rem] items-center justify-between gap-3 lg:h-21" aria-label={t.nav}>
+    <a href={via(l, '/')} class="flex text-[1.8rem] leading-none max-[23rem]:text-2xl sm:text-[2rem]" aria-label={t.home}>
       <Wordmark />
     </a>
-
-    <ul class="hidden items-center gap-9 lg:flex">
-      {
-        testi.links.map((li) => (
-          <li>
-            <a
-              href={via(l, li.href)}
-              aria-current={percorso === via(l, li.href) ? 'page' : undefined}
-              class:list={[
-                'text-[0.9688rem] font-medium transition-colors hover:text-inchiostro',
-                attivo(li) ? 'text-inchiostro' : 'text-tenue',
-              ]}
-            >
-              {li.label}
-            </a>
-          </li>
-        ))
-      }
+    <ul class="hidden items-center gap-[clamp(1.25rem,2.4vw,2.5rem)] lg:flex">
+      {links.map((li) => (
+        <li>
+          <a
+            href={via(l, li.href)}
+            aria-current={percorso === via(l, li.href) ? 'page' : undefined}
+            class:list={[
+              'text-s font-medium tracking-[-0.015em] transition-colors hover:text-accento aria-[current]:text-accento',
+              li.href === '/servizi' && inServizi && 'text-accento',
+            ]}
+          >{li[l]}</a>
+        </li>
+      ))}
     </ul>
-
-    <div class="flex items-center gap-4 sm:gap-6">
-      <div class="hidden whitespace-nowrap text-nota font-semibold sm:block" aria-label={testi.lingua}>
-        <a
-          href={alt.it}
-          aria-current={l === 'it' ? 'true' : undefined}
-          class:list={['hover:text-inchiostro', l === 'it' ? 'text-inchiostro' : 'text-sottile']}
-          lang="it"
-          hreflang="it">IT</a
-        ><span class="mx-1.5 text-sottile/60" aria-hidden="true">/</span><a
-          href={alt.en}
-          aria-current={l === 'en' ? 'true' : undefined}
-          class:list={['hover:text-inchiostro', l === 'en' ? 'text-inchiostro' : 'text-sottile']}
-          lang="en"
-          hreflang="en">EN</a
-        >
+    <div class="flex items-center gap-2 max-[23rem]:gap-1 sm:gap-6">
+      <div class="hidden items-center gap-2 text-[0.8125rem] font-semibold sm:flex" role="group" aria-label={t.lingua}>
+        <a href={alt.it} aria-current={l === 'it' ? 'true' : undefined} lang="it" hreflang="it" class="py-2 text-sottile hover:text-accento aria-[current]:text-inchiostro">IT</a>
+        <span class="font-normal text-sottile/50" aria-hidden="true">/</span>
+        <a href={alt.en} aria-current={l === 'en' ? 'true' : undefined} lang="en" hreflang="en" class="py-2 text-sottile hover:text-accento aria-[current]:text-inchiostro">EN</a>
       </div>
-      <a href={via(l, '/contatti')} class="btn btn-primario !px-5 !py-3 !text-[0.9375rem]">
-        <span class="hidden sm:inline">{testi.cta}</span>
-        <span class="sm:hidden">{testi.ctaBreve}</span>
+      <a href={via(l, '/contatti')} class="btn gap-2 bg-inchiostro max-[23rem]:px-2.5 px-3.5 py-3 text-sm text-white hover:bg-azione sm:gap-3 sm:px-5 sm:text-[0.9375rem]">
+        {t.cta} <Freccia />
       </a>
-      <details class="lg:hidden">
-        <summary class="flex h-11 w-11 items-center justify-center rounded-lg border border-filo" aria-label={testi.menu}>
-          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="8" x2="20" y2="8"></line>
-            <line x1="4" y1="16" x2="20" y2="16"></line>
+      <details class="group lg:hidden" id="menu">
+        <summary class="flex size-11 items-center justify-center" aria-label="Menu">
+          <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 8h18M3 16h18" class="group-open:hidden" />
+            <path d="M5 5l14 14m0-14L5 19" class="hidden group-open:block" />
           </svg>
         </summary>
-        <div class="absolute inset-x-0 top-[4.5rem] border-y border-filo bg-notte">
+        <div class="absolute inset-x-0 top-full max-h-[calc(100dvh-4.25rem)] overflow-auto border-y border-filo bg-superficie shadow-xl shadow-notte/5">
           <ul class="contenitore py-2">
-            {
-              testi.links.map((li) => (
-                <li class="border-b border-filo last:border-0">
-                  <a href={via(l, li.href)} class="titolo block py-4 text-[1.5rem]">{li.label}</a>
-                </li>
-              ))
-            }
+            {links.map((li) => (
+              <li class="border-b border-filo last:border-0">
+                <a href={via(l, li.href)} aria-current={percorso === via(l, li.href) ? 'page' : undefined} class="titolo flex items-center justify-between py-3.5 text-xl aria-[current]:text-accento">
+                  {li[l]} <Freccia direzione="destra" />
+                </a>
+              </li>
+            ))}
           </ul>
-          <div class="contenitore border-t border-filo py-4 text-s font-semibold" aria-label={testi.lingua}>
-            <a href={alt.it} class:list={[l === 'it' ? 'text-inchiostro' : 'text-sottile']} lang="it" hreflang="it">Italiano</a>
+          <div class="contenitore border-t border-filo py-4 text-s font-semibold sm:hidden" role="group" aria-label={t.lingua}>
+            <a href={alt.it} class:list={[l === 'it' && 'text-accento']} lang="it" hreflang="it">Italiano</a>
             <span class="mx-2 text-sottile/60" aria-hidden="true">/</span>
-            <a href={alt.en} class:list={[l === 'en' ? 'text-inchiostro' : 'text-sottile']} lang="en" hreflang="en">English</a>
+            <a href={alt.en} class:list={[l === 'en' && 'text-accento']} lang="en" hreflang="en">English</a>
           </div>
         </div>
       </details>
     </div>
   </nav>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('#menu')!;
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+  const chiudi = (event: Event) => {
+    if (!menu.contains(event.target as Node)) menu.open = false;
+  };
+  document.addEventListener('click', chiudi);
+  document.addEventListener('focusin', chiudi);
+</script>

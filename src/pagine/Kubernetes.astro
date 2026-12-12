@@ -16,7 +16,7 @@ const t = {
     },
     briciola: 'Piattaforma Kubernetes',
     occhiello: 'Piattaforma Kubernetes',
-    titolo: 'Costruiamo e sistemiamo la piattaforma su cui gira il tuo software.',
+    titolo: 'Una piattaforma che puoi gestire in autonomia.',
     sommario:
       'Kubernetes è il sistema che molte aziende usano per far girare le proprie applicazioni nel cloud. Lo progettiamo, lo costruiamo e insegniamo al tuo team a gestirlo.',
     quando: {
@@ -84,7 +84,7 @@ const t = {
     },
     briciola: 'Kubernetes platform',
     occhiello: 'Kubernetes platform',
-    titolo: 'We build and fix the platform your software runs on.',
+    titolo: 'A platform your team can run on its own.',
     sommario:
       'Kubernetes is the system many companies use to run their applications in the cloud. We design it, build it and teach your team to run it.',
     quando: {
@@ -147,7 +147,7 @@ const t = {
 }[l];
 ---
 
-<Servizio {...t} tecnica={{ titolo: t.tecnica.titolo, sommario: t.tecnica.sommario }}>
+<Servizio disegno="kubernetes" {...t} tecnica={{ titolo: t.tecnica.titolo, sommario: t.tecnica.sommario }}>
   <Strati slot="figura" />
   <dl class="grid gap-x-16 md:grid-cols-2">
     {

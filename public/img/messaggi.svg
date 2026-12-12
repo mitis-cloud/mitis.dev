@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 112" fill="none" stroke="#214cf0" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="dots" width="2.5" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="1" cy="1" r=".55" fill="#2854f5" stroke="none"/>
+    </pattern>
+    <path id="bubble" d="M0 5Q0 0 5 0h58q5 0 5 5v33q0 5-5 5H30L15 56V43H5q-5 0-5-5Z"/>
+  </defs>
+  <path d="M8 76 70 107 150 67M12 43l55 28M95 32l43-22" stroke-width=".7" stroke-dasharray="2 3"/>
+  <path d="m39 87 28 14 58-29-28-14Z" fill="url(#dots)" opacity=".7" stroke="none"/>
+  <g transform="translate(23 10) skewY(26.565)">
+    <use href="#bubble" x="7" y="-7" fill="#2854f5"/>
+    <use href="#bubble" fill="white"/>
+    <use href="#bubble" fill="url(#dots)"/>
+    <path d="M12 14h43M12 21h33M12 28h20" stroke-width="2"/>
+  </g>
+  <g transform="translate(138 21) scale(-1 1) skewY(26.565)">
+    <use href="#bubble" x="7" y="-7" fill="white"/>
+    <use href="#bubble" fill="#2854f5"/>
+    <path d="M20 21h.2m13.8 0h.2m13.8 0h.2" stroke="white" stroke-width="7"/>
+  </g>
+  <path d="M103 8h7m-3.5-3.5v7M132 90h7m-3.5-3.5v7M13 57h5m-2.5-2.5v5M24 96h5m-2.5-2.5v5" stroke-width=".7"/>
+</svg>

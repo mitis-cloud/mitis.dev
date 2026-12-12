@@ -15,7 +15,7 @@ const t = {
     },
     briciola: 'Rilasci e automazione',
     occhiello: 'Rilasci e automazione',
-    titolo: 'Rilasciare software diventa un’operazione ordinaria.',
+    titolo: 'Rilasci più semplici e ripetibili.',
     sommario:
       'Costruiamo il percorso che ogni modifica segue dal computer di uno sviluppatore fino agli utenti, in modo che si possa ripetere ogni giorno e annullare quando serve.',
     quando: {
@@ -73,7 +73,7 @@ const t = {
     },
     briciola: 'Releases and automation',
     occhiello: 'Releases and automation',
-    titolo: 'Releasing software becomes an ordinary operation.',
+    titolo: 'Simpler, repeatable releases.',
     sommario:
       'We build the path every change follows from a developer’s computer to your users, so that it can be repeated every day and undone when needed.',
     quando: {
@@ -126,7 +126,7 @@ const t = {
 }[l];
 ---
 
-<Servizio {...t} tecnica={{ titolo: t.tecnica.titolo, sommario: t.tecnica.sommario }}>
+<Servizio disegno="devops" {...t} tecnica={{ titolo: t.tecnica.titolo, sommario: t.tecnica.sommario }}>
   <Percorso slot="figura" />
   <h3 class="text-h3">{t.tecnica.servizio.titolo}</h3>
   <p class="mt-3 mb-8 max-w-[60ch] text-body text-tenue">{t.tecnica.servizio.testo}</p>

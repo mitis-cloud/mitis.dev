@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Testata from '../components/Testata.astro';
 import Sezione from '../components/Sezione.astro';
+import Freccia from '../components/Freccia.astro';
 import Domande from '../components/Domande.astro';
 import { contatti } from '../dati';
 import { linguaDi } from '../i18n';
@@ -18,17 +19,11 @@ const t = {
         'Mezz’ora in videochiamata con un ingegnere, gratuita. Raccontaci la tua situazione: se non siamo le persone giuste, te lo diciamo durante la chiamata.',
     },
     briciola: 'Contatti',
-    occhiello: 'Contatti',
-    titolo: 'Raccontaci la tua situazione.',
-    sommario: 'Mezz’ora in videochiamata con un ingegnere, gratuita. Se non siamo le persone giuste per il tuo problema, te lo diciamo durante la chiamata.',
-    modi: {
-      occhiello: 'Due modi per cominciare',
-      voci: [
-        { nome: 'Prenota una chiamata', testo: 'Scrivici due righe sul contesto. Ti rispondiamo con due o tre orari possibili.', cta: 'Prenota una chiamata', href: chiamata, primario: true },
-        { nome: 'Chiedi l’analisi gratuita', testo: 'Se sai già che vuoi una stima di quanto puoi risparmiare, chiedila direttamente. Dura due settimane.', cta: 'Chiedi l’analisi', href: assessment, primario: false },
-      ],
-      oppure: 'Oppure scrivi a',
-    },
+    titolo: 'Parliamo del tuo cloud.',
+    sommario: 'Scrivici due righe sul tuo progetto. Ti proponiamo qualche orario per una videochiamata gratuita di mezz’ora con un ingegnere.',
+    prenota: 'Prenota una chiamata',
+    analisi: 'Chiedi l’analisi gratuita',
+    oppure: 'Oppure scrivi a',
     portare: {
       occhiello: 'Per la chiamata',
       titolo: 'Cosa è utile avere sotto mano',
@@ -57,17 +52,11 @@ const t = {
         'Half an hour on a video call with an engineer, free. Tell us about your situation: if we are not the right people, we will tell you during the call.',
     },
     briciola: 'Contact',
-    occhiello: 'Contact',
-    titolo: 'Tell us about your situation.',
-    sommario: 'Half an hour on a video call with an engineer, free. If we are not the right people for your problem, we will tell you during the call.',
-    modi: {
-      occhiello: 'Two ways to start',
-      voci: [
-        { nome: 'Book a call', testo: 'Send us two lines of context. We reply with two or three possible times.', cta: 'Book a call', href: chiamata, primario: true },
-        { nome: 'Ask for the free analysis', testo: 'If you already know you want an estimate of how much you can save, ask for it directly. It takes two weeks.', cta: 'Ask for the analysis', href: assessment, primario: false },
-      ],
-      oppure: 'Or write to',
-    },
+    titolo: 'Let’s talk about your cloud.',
+    sommario: 'Email us a few lines about your project. We’ll suggest times for a free, half-hour video call with an engineer.',
+    prenota: 'Book a call',
+    analisi: 'Request a free analysis',
+    oppure: 'Or write to',
     portare: {
       occhiello: 'For the call',
       titolo: 'What is useful to have at hand',
@@ -95,29 +84,18 @@ const ld = [{ '@type': 'ContactPage', url: new URL(Astro.url.pathname, Astro.sit
 ---
 
 <Base titolo={t.meta.titolo} descrizione={t.meta.descrizione} briciola={t.briciola} ld={ld} cta={false}>
-  <Testata briciola={t.briciola} occhiello={t.occhiello} titolo={t.titolo} sommario={t.sommario} foto="ponte" azione={false} />
-
-  <Sezione occhiello={t.modi.occhiello}>
-    <div class="grid gap-6 md:grid-cols-2">
-      {
-        t.modi.voci.map((m) => (
-          <div class:list={['flex flex-col rounded-2xl p-8 sm:p-10', m.primario ? 'buio' : 'border border-filo bg-superficie']}>
-            <h2 class="text-h3">{m.nome}</h2>
-            <p class="mt-3 text-body text-tenue">{m.testo}</p>
-            <p class="mt-auto pt-8">
-              <a href={m.href} class:list={['btn', m.primario ? 'btn-primario' : 'btn-secondario']}>{m.cta}</a>
-            </p>
-          </div>
-        ))
-      }
+  <Testata briciola={t.briciola} disegno="messaggi" titolo={t.titolo} sommario={t.sommario} azione={false}>
+    <div class="mt-8 flex flex-wrap gap-3 max-sm:flex-col">
+      <a href={chiamata} class="btn btn-primario">{t.prenota} <Freccia /></a>
+      <a href={assessment} class="btn btn-secondario">{t.analisi} <Freccia /></a>
     </div>
-    <p class="mt-8 text-l">
-      {t.modi.oppure}{' '}
-      <a href={`mailto:${contatti.email}`} class="link font-semibold">{contatti.email}</a>
+    <p class="mt-6 text-body text-tenue">
+      {t.oppure}{' '}
+      <a href={`mailto:${contatti.email}`} class="link">{contatti.email}</a>
     </p>
-  </Sezione>
+  </Testata>
 
-  <Sezione occhiello={t.portare.occhiello} titolo={t.portare.titolo} tono="chiaro">
+  <Sezione occhiello={t.portare.occhiello} titolo={t.portare.titolo}>
     <dl class="grid gap-x-16 sm:grid-cols-2">
       {
         t.portare.voci.map(([nome, testo]) => (
@@ -130,7 +108,7 @@ const ld = [{ '@type': 'ContactPage', url: new URL(Astro.url.pathname, Astro.sit
     </dl>
   </Sezione>
 
-  <Sezione occhiello={t.poi.occhiello} titolo={t.poi.titolo}>
+  <Sezione occhiello={t.poi.occhiello} titolo={t.poi.titolo} tono="chiaro">
     <ol class="grid gap-x-12 gap-y-10 md:grid-cols-3">
       {
         t.poi.passi.map(([quando, cosa], i) => (
@@ -144,7 +122,7 @@ const ld = [{ '@type': 'ContactPage', url: new URL(Astro.url.pathname, Astro.sit
     </ol>
   </Sezione>
 
-  <Sezione occhiello={t.faq.occhiello} tono="chiaro">
+  <Sezione occhiello={t.faq.occhiello}>
     <div class="max-w-[52rem]">
       <Domande scelte={['costo', 'accessi', 'nda', 'quanti']} />
     </div>

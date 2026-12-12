@@ -15,9 +15,8 @@ const t = {
         'Riduzione della spesa cloud, piattaforma Kubernetes, automazione dei rilasci. Analisi gratuita, progetto a prezzo fisso, supporto in abbonamento.',
     },
     briciola: 'Servizi',
-    occhiello: 'Servizi',
-    titolo: 'Tre servizi, un solo modo di comprarli.',
-    sommario: 'Puoi affidarci un lavoro solo o tutti e tre. In ogni caso si parte da un’analisi gratuita e si prosegue a prezzo fisso.',
+    titolo: 'Costi, piattaforme e rilasci.',
+    sommario: 'Scegli da dove partire. Analizziamo l’infrastruttura gratuitamente e ti proponiamo un progetto a prezzo fisso.',
     servizi: {
       occhiello: 'Cosa facciamo',
       titolo: 'I servizi',
@@ -45,8 +44,8 @@ const t = {
       link: 'Vedi il servizio',
     },
     acquisto: {
-      occhiello: 'Come si compra',
-      titolo: 'Tre fasi, ciascuna con il suo prezzo',
+      occhiello: 'Prezzi',
+      titolo: 'Cosa include ogni fase',
       voci: [
         {
           nome: 'Analisi',
@@ -100,9 +99,8 @@ const t = {
         'The three mitis services: cloud cost reduction, Kubernetes platform, release automation. Free analysis, fixed-price project, subscription support.',
     },
     briciola: 'Services',
-    occhiello: 'Services',
-    titolo: 'Three services, one way to buy them.',
-    sommario: 'You can give us one job or all three. Either way it starts with a free analysis and continues at a fixed price.',
+    titolo: 'Costs, platforms and releases.',
+    sommario: 'Choose where to start. We review your infrastructure for free, then quote a fixed price for the work.',
     servizi: {
       occhiello: 'What we do',
       titolo: 'The services',
@@ -130,8 +128,8 @@ const t = {
       link: 'See the service',
     },
     acquisto: {
-      occhiello: 'How you buy',
-      titolo: 'Three phases, each with its own price',
+      occhiello: 'Pricing',
+      titolo: 'What each phase includes',
       voci: [
         {
           nome: 'Analysis',
@@ -190,15 +188,18 @@ const ld = t.servizi.voci.map((s) => ({
 ---
 
 <Base titolo={t.meta.titolo} descrizione={t.meta.descrizione} briciola={t.briciola} ld={ld}>
-  <Testata briciola={t.briciola} occhiello={t.occhiello} titolo={t.titolo} sommario={t.sommario} foto="cavi" />
+  <Testata briciola={t.briciola} disegno="cloud" titolo={t.titolo} sommario={t.sommario} />
 
   <Sezione occhiello={t.servizi.occhiello} titolo={t.servizi.titolo}>
     <ul>
       {
         t.servizi.voci.map((s) => (
           <li class="border-t border-inchiostro/25 last:border-b">
-            <a href={via(l, s.href)} class="group grid gap-x-12 gap-y-3 py-9 lg:grid-cols-[1fr_1.1fr_auto] lg:items-baseline">
-              <h3 class="text-h3 group-hover:text-accento">{s.nome}</h3>
+            <a href={via(l, s.href)} class="group grid gap-x-12 gap-y-3 py-9 lg:grid-cols-[1fr_1.1fr_auto] lg:items-center">
+              <div class="flex items-center gap-5">
+                <img src={`/img${s.href}.svg`} alt="" width="90" height="63" class="max-sm:w-16" />
+                <h3 class="text-h3 group-hover:text-accento">{s.nome}</h3>
+              </div>
               <div>
                 <p class="text-body">{s.testo}</p>
                 <p class="mt-2 text-s text-sottile">{t.servizi.per}: {s.per}</p>

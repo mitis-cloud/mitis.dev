@@ -3,7 +3,7 @@ import { linguaDi } from '../i18n';
 
 const clienti = [
   { nome: 'Wolters Kluwer', file: '/clienti/wolters-kluwer.svg', w: 1134, h: 240, classe: 'h-[28px]' },
-  { nome: 'Conio', file: '/clienti/conio.webp', w: 248, h: 85, classe: 'h-[26px]' },
+  { nome: 'Conio', file: '/clienti/conio.webp', w: 248, h: 85, classe: 'h-[26px] conio' },
   { nome: 'DBridge', file: '/clienti/dbridge.png', w: 102, h: 19, classe: 'h-[18px]' },
   { nome: 'Otherside Technology', file: '/clienti/otherside.svg', w: 469, h: 114, classe: 'h-[24px]' },
   { nome: 'EGlobe', file: '/clienti/eglobe.png', w: 191, h: 49, classe: 'h-[23px] globo' },
@@ -16,12 +16,12 @@ interface Props {
 }
 const { senzaEtichetta = false } = Astro.props;
 const l = linguaDi(Astro.url.pathname);
-const etichetta = l === 'en' ? 'Some of our clients' : 'Alcuni dei nostri clienti';
+const etichetta = l === 'en' ? 'Companies we’ve worked with' : 'Hanno lavorato con noi';
 ---
 
 <div aria-label={etichetta} role="group">
-  {!senzaEtichetta && <p class="etichetta mb-6">{etichetta}</p>}
-  <ul class="flex flex-wrap items-center gap-x-12 gap-y-7">
+  {!senzaEtichetta && <p class="etichetta mb-7 text-center">{etichetta}</p>}
+  <ul class="loghi flex flex-wrap items-center justify-center gap-x-9 gap-y-7 md:justify-between md:gap-x-4">
     {
       clienti.map((c) => (
         <li class="flex items-center">
@@ -35,9 +35,40 @@ const etichetta = l === 'en' ? 'Some of our clients' : 'Alcuni dei nostri client
 <style>
   .logo {
     filter: var(--logo-filtro);
-    opacity: 0.8;
+    opacity: 0.73;
   }
   .logo.globo {
-    filter: grayscale(1) var(--logo-filtro);
+    filter: grayscale(1) invert(1) contrast(1.7);
+  }
+  .logo.conio {
+    filter: grayscale(1) contrast(1.2) brightness(.7);
+  }
+  @media (max-width: 64rem) {
+    .logo {
+      max-height: 1.45rem;
+      max-width: 7rem;
+      object-fit: contain;
+    }
+  }
+  @media (max-width: 52rem) {
+    .loghi {
+      justify-content: center;
+      max-width: 30rem;
+      margin-inline: auto;
+      column-gap: 5%;
+      row-gap: 1.5rem;
+    }
+    li {
+      flex: 0 0 21%;
+      min-width: 0;
+      justify-content: center;
+    }
+    li:nth-child(-n+3) {
+      flex-basis: 27%;
+    }
+    .logo {
+      max-height: 1.25rem;
+      max-width: 100%;
+    }
   }
 </style>

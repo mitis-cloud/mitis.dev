@@ -16,7 +16,7 @@ const voci = scelte.map((id) => elenco.find((v) => v.id === id)!);
   {
     voci.map((f) => (
       <details class="group border-t border-filo last:border-b">
-        <summary class="flex items-baseline justify-between gap-6 py-6 text-l font-semibold hover:text-accento">
+        <summary class="flex items-baseline justify-between gap-6 py-6 text-lg font-medium tracking-tight sm:text-l hover:text-accento">
           {f.q}
           <span class="shrink-0 text-[1.5rem] leading-none font-normal text-accento transition-transform group-open:rotate-45" aria-hidden="true">+</span>
         </summary>

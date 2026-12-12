@@ -12,7 +12,6 @@ interface Props {
   briciola?: string;
   ld?: Record<string, unknown>[];
   cta?: boolean;
-  nudo?: boolean;
 }
 
 const percorso = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -41,7 +40,7 @@ const predefiniti = {
   },
 }[l];
 
-const { briciola, ld = [], cta = true, nudo = false } = Astro.props;
+const { briciola, ld = [], cta = true } = Astro.props;
 const title = Astro.props.titolo ?? predefiniti.titolo;
 const description = Astro.props.descrizione ?? predefiniti.descrizione;
 const sito = Astro.site!.href;
@@ -139,7 +138,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': grafo };
     }
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0e1820" />
+    <meta name="theme-color" content="#ffffff" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="mitis" />
@@ -153,7 +152,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': grafo };
     <meta property="og:image:alt" content={predefiniti.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    {inHome && <link rel="preload" href="/fonts/newsreader-latin-opsz-italic.woff2" as="font" type="font/woff2" crossorigin />}
     <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -167,7 +166,6 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': grafo };
       {predefiniti.vaiAlContenuto}
     </a>
     <Nav />
-    {nudo && <div class="h-[4.5rem] bg-notte" />}
     <main id="contenuto">
       <slot />
     </main>

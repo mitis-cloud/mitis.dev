@@ -69,14 +69,14 @@ const testi = {
 
 <footer class="buio pt-16 pb-10">
   <div class="contenitore">
-    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-12">
-      <div class="sm:col-span-2 lg:col-span-5">
-        <p class="text-[2rem] leading-none"><Wordmark /></p>
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.65fr_1.2fr_1fr_auto] lg:gap-x-10">
+      <div class="col-span-full lg:col-auto">
+        <a href={via(l, '/')} class="inline-flex text-[2rem] leading-none"><Wordmark /></a>
         <p class="mt-5 max-w-[38ch] text-s text-tenue">{testi.claim}</p>
       </div>
       {
         testi.colonne.map((c) => (
-          <nav class="lg:col-span-2" aria-label={c.titolo}>
+          <nav aria-label={c.titolo}>
             <p class="etichetta">{c.titolo}</p>
             <ul class="mt-4 space-y-2.5 text-s">
               {c.voci.map((v) => (
@@ -88,7 +88,7 @@ const testi = {
           </nav>
         ))
       }
-      <div class="lg:col-span-3">
+      <div class="max-sm:col-span-full">
         <p class="etichetta">{testi.contatti}</p>
         <ul class="mt-4 space-y-2.5 text-s">
           <li><a href={via(l, '/contatti')} class="text-tenue transition-colors hover:text-inchiostro">{testi.chiamata}</a></li>

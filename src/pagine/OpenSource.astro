@@ -22,7 +22,6 @@ const t = {
         'Il software che mitis scrive e pubblica con licenza Apache 2.0: Understudy per Kubernetes, i modelli Helm per servizi e rilasci, i moduli Terraform per Scaleway.',
     },
     briciola: 'Open source',
-    occhiello: 'Open source',
     titolo: 'Il software che scriviamo e pubblichiamo.',
     sommario:
       'Una parte degli strumenti che usiamo sui progetti l’abbiamo scritta noi. È pubblica, con licenza Apache 2.0: puoi leggerla, usarla e giudicare come lavoriamo.',
@@ -68,7 +67,6 @@ const t = {
         'The software mitis writes and publishes under Apache 2.0: Understudy for Kubernetes, Helm charts for services and releases, Terraform modules for Scaleway.',
     },
     briciola: 'Open source',
-    occhiello: 'Open source',
     titolo: 'The software we write and publish.',
     sommario:
       'Part of the tooling we use on projects we wrote ourselves. It is public, under the Apache 2.0 licence: you can read it, use it and judge how we work.',
@@ -111,7 +109,7 @@ const t = {
 ---
 
 <Base titolo={t.meta.titolo} descrizione={t.meta.descrizione} briciola={t.briciola}>
-  <Testata briciola={t.briciola} occhiello={t.occhiello} titolo={t.titolo} sommario={t.sommario} azione={false} />
+  <Testata briciola={t.briciola} disegno="codice" titolo={t.titolo} sommario={t.sommario} azione={false} />
 
   <Sezione id="understudy" occhiello={t.understudy.occhiello} titolo={t.understudy.titolo}>
     <div class="grid items-start gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.15fr]">
@@ -139,15 +137,15 @@ const t = {
       <UnFile />
     </div>
     <table class="mt-12 w-full text-left">
-      <thead>
+      <thead class="max-sm:sr-only">
         <tr>{t.modelli.colonne.map((c) => <th class="etichetta pb-4 pr-8 font-semibold">{c}</th>)}</tr>
       </thead>
       <tbody>
         {
           chart.map((c) => (
-            <tr class="border-t border-filo align-baseline">
-              <th scope="row" class="py-4 pr-8 font-mono text-s font-semibold whitespace-nowrap">{c.nome}</th>
-              <td class="py-4 text-body text-tenue">{c[l]}</td>
+            <tr class="border-t border-filo align-baseline max-sm:block max-sm:py-4">
+              <th scope="row" class="py-4 pr-8 font-mono text-s font-semibold whitespace-nowrap max-sm:block max-sm:py-0">{c.nome}</th>
+              <td class="py-4 text-body text-tenue max-sm:block max-sm:pt-1 max-sm:pb-0">{c[l]}</td>
             </tr>
           ))
         }

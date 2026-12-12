@@ -16,7 +16,6 @@ const t = {
         'mitis è uno studio di ingegneri cloud. Pochi, esperti, senza reparto commerciale: chi parla con te è chi fa il lavoro. Il nostro codice è pubblico.',
     },
     briciola: 'Chi siamo',
-    occhiello: 'Chi siamo',
     titolo: 'Uno studio di ingegneri cloud.',
     sommario: 'Pochi, esperti, senza reparto commerciale. Chi parla con te è chi poi fa il lavoro.',
     studio: {
@@ -59,7 +58,6 @@ const t = {
         'mitis is a studio of cloud engineers. Few, experienced, no sales department: the person who talks to you is the one doing the work. Our code is public.',
     },
     briciola: 'About',
-    occhiello: 'About',
     titolo: 'A studio of cloud engineers.',
     sommario: 'Few, experienced, with no sales department. The person who talks to you is the one who then does the work.',
     studio: {
@@ -101,7 +99,7 @@ const ld = [{ '@type': 'AboutPage', url: new URL(Astro.url.pathname, Astro.site)
 ---
 
 <Base titolo={t.meta.titolo} descrizione={t.meta.descrizione} briciola={t.briciola} ld={ld}>
-  <Testata briciola={t.briciola} occhiello={t.occhiello} titolo={t.titolo} sommario={t.sommario} foto="cavi" azione={false} />
+  <Testata briciola={t.briciola} disegno="kubernetes" titolo={t.titolo} sommario={t.sommario} azione={false} />
 
   <Sezione occhiello={t.studio.occhiello} titolo={t.studio.titolo}>
     <div class="grid items-center gap-x-16 gap-y-12 lg:grid-cols-2">

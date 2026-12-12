@@ -15,8 +15,7 @@ const t = {
         'Dalla prima chiamata alla consegna: cosa facciamo noi, cosa serve da te, cosa ricevi a ogni passo. Analisi gratuita in due settimane, progetto a prezzo fisso.',
     },
     briciola: 'Come lavoriamo',
-    occhiello: 'Come lavoriamo',
-    titolo: 'Dalla prima chiamata alla consegna, passo per passo.',
+    titolo: 'Dalla prima chiamata alla consegna.',
     sommario: 'Cosa facciamo noi, cosa serve da te e cosa ricevi in ogni fase.',
     passi: {
       occhiello: 'Le fasi',
@@ -74,8 +73,7 @@ const t = {
         'From the first call to the handover: what we do, what we need from you, what you get at each step. Free analysis in two weeks, fixed-price project.',
     },
     briciola: 'How we work',
-    occhiello: 'How we work',
-    titolo: 'From the first call to the handover, step by step.',
+    titolo: 'From first call to handover.',
     sommario: 'What we do, what we need from you, and what you get in each phase.',
     passi: {
       occhiello: 'The phases',
@@ -130,7 +128,7 @@ const t = {
 ---
 
 <Base titolo={t.meta.titolo} descrizione={t.meta.descrizione} briciola={t.briciola}>
-  <Testata briciola={t.briciola} occhiello={t.occhiello} titolo={t.titolo} sommario={t.sommario} foto="cavi" />
+  <Testata briciola={t.briciola} disegno="devops" titolo={t.titolo} sommario={t.sommario} />
 
   <Sezione occhiello={t.passi.occhiello} titolo={t.passi.titolo}>
     <ol>
