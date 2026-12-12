@@ -2,30 +2,27 @@
 
 :root {
   color-scheme: light;
-  --fondo: #f4f4f1;
-  --superficie: #ffffff;
-  --inchiostro: #0f1820;
-  --tenue: #3d4853;
-  --sottile: #63707c;
-  --filo: #dcdfe0;
-  --accento: #14506e;
-  --accento-forte: #0d3c54;
-  --accento-tenue: #e2edf2;
-  --azione: #ff7a1a;
-  --azione-forte: #ff8f3d;
-  --su-azione: #0f1820;
-  --allarme: #c93f27;
-  --allarme-tenue: #fae5df;
-  --notte: #0e1820;
-  --schermo: #0e1820;
-  --schermo-rilievo: #18242e;
-  --schermo-testo: #f3f4f2;
-  --schermo-tenue: #9fb0bc;
-  --schermo-filo: #2a3944;
-  --schermo-accento: #9cc7dd;
+  --fondo: #f6f8fc;
+  --superficie: #fff;
+  --inchiostro: #11151f;
+  --tenue: #454e60;
+  --sottile: #5f687b;
+  --filo: #dde2eb;
+  --accento: #254fe8;
+  --accento-tenue: #e7edff;
+  --azione: #2854f5;
+  --azione-forte: #163dd7;
+  --su-azione: #fff;
+  --notte: #101725;
+  --schermo: #101725;
+  --schermo-rilievo: #1c2943;
+  --schermo-testo: #f4f6ff;
+  --schermo-tenue: #b6bfd5;
+  --schermo-filo: #313e59;
+  --schermo-accento: #97b5ff;
   --schermo-allarme: #ff9a80;
-  --logo-filtro: brightness(0);
-  --titoli: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --logo-filtro: brightness(0) saturate(100%);
+  --titoli: "Geist", "Helvetica Neue", Arial, sans-serif;
 }
 
 @theme inline {
@@ -36,11 +33,8 @@
   --color-sottile: var(--sottile);
   --color-filo: var(--filo);
   --color-accento: var(--accento);
-  --color-accento-forte: var(--accento-forte);
   --color-accento-tenue: var(--accento-tenue);
   --color-azione: var(--azione);
-  --color-allarme: var(--allarme);
-  --color-allarme-tenue: var(--allarme-tenue);
   --color-notte: var(--notte);
   --color-schermo: var(--schermo);
   --color-schermo-rilievo: var(--schermo-rilievo);
@@ -49,11 +43,11 @@
   --color-schermo-filo: var(--schermo-filo);
   --color-schermo-accento: var(--schermo-accento);
   --color-schermo-allarme: var(--schermo-allarme);
-  --font-display: var(--titoli);
 }
 
 @theme {
-  --font-sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--titoli);
+  --font-serif: "Newsreader", Georgia, serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --text-nota: 0.8125rem;
@@ -67,22 +61,11 @@
   --text-h3: 1.5rem;
   --text-h3--line-height: 1.2;
   --text-h2: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
-  --text-h2--line-height: 1.06;
+  --text-h2--line-height: 1.1;
   --text-h1: clamp(2.375rem, 1.5rem + 3.6vw, 4.25rem);
-  --text-h1--line-height: 1.03;
-  --text-hero: clamp(2.375rem, 1.4rem + 4vw, 4.5rem);
-  --text-hero--line-height: 1.01;
-  --text-cifra: clamp(3.5rem, 2.4rem + 4.4vw, 6.5rem);
-  --text-cifra--line-height: 0.92;
+  --text-h1--line-height: 1.06;
 }
 
-@font-face {
-  font-family: "Newsreader";
-  font-style: normal;
-  font-weight: 200 800;
-  font-display: swap;
-  src: url("/fonts/newsreader-latin-opsz-normal.woff2") format("woff2-variations");
-}
 @font-face {
   font-family: "Newsreader";
   font-style: italic;
@@ -108,7 +91,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 1rem;
   }
 
   body {
@@ -125,6 +108,7 @@
   h2,
   h3 {
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   p,
@@ -169,54 +153,74 @@
 @layer components {
   .contenitore {
     margin-inline: auto;
-    width: 100%;
-    max-width: 78rem;
-    padding-inline: 1.25rem;
+    width: min(100% - 2.5rem, 75rem);
   }
   @media (min-width: 40rem) {
     .contenitore {
-      padding-inline: 2.5rem;
+      width: min(88%, 75rem);
     }
   }
 
   .etichetta {
-    font-size: 0.8125rem;
-    line-height: 1.4;
-    font-weight: 600;
-    letter-spacing: 0.07em;
-    font-kerning: none;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    font-weight: 500;
+    letter-spacing: 0.075em;
     text-transform: uppercase;
     color: var(--sottile);
   }
-
+  .indice {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--accento);
+  }
+  .indice::before {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    background: currentColor;
+  }
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    border-radius: 0.5rem;
-    padding: 0.9375rem 1.5rem;
+    gap: 1rem;
+    border-radius: 0.625rem;
+    padding: 1rem 1.375rem;
     font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.2;
-    transition:
-      background-color 150ms ease,
-      border-color 150ms ease,
-      color 150ms ease;
+    letter-spacing: -0.02em;
+    font-weight: 550;
+    line-height: 1.25;
+    transition: background-color 160ms, color 160ms, box-shadow 160ms, transform 160ms;
   }
   .btn-primario {
-    background-color: var(--azione);
+    background: var(--azione);
     color: var(--su-azione);
+    box-shadow: inset 0 0 0 1px #0f2bb51a, 0 2px 3px #142b730f;
   }
   .btn-primario:hover {
     background-color: var(--azione-forte);
+    box-shadow: 0 5px 16px #163dd72b;
   }
   .btn-secondario {
-    border: 1.5px solid color-mix(in srgb, var(--inchiostro) 35%, transparent);
+    box-shadow: inset 0 0 0 1px #cdd4e0;
+    background: var(--superficie);
     color: var(--inchiostro);
   }
   .btn-secondario:hover {
-    border-color: var(--inchiostro);
+    box-shadow: inset 0 0 0 1px var(--accento);
+    color: var(--accento);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn svg {
+    transition: transform 180ms;
+  }
+  .btn:hover svg {
+    transform: translate(2px, -2px);
   }
 
   .link {
@@ -240,7 +244,11 @@
     color: var(--accento);
   }
   .freccia::after {
-    content: "→";
+    content: "";
+    width: 1em;
+    height: 1em;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8'%3E%3Cpath d='M1 10h17m-7-7 7 7-7 7'/%3E%3C/svg%3E") center/contain;
     transition: transform 150ms ease;
   }
   .freccia:hover::after,
@@ -307,32 +315,29 @@
 }
 
 /* Titoli: fuori dai layer, così valgono qualunque utility li accompagni. */
-.text-hero,
 .text-h1,
 .text-h2,
 .text-h3,
-.text-cifra,
 .titolo {
   font-family: var(--titoli);
-  font-weight: 450;
-  letter-spacing: -0.022em;
+  font-weight: 570;
+  letter-spacing: -0.052em;
   font-variant-numeric: lining-nums;
 }
 .text-h3 {
-  letter-spacing: -0.014em;
+  letter-spacing: -0.035em;
 }
 
 /* Banda scura: ridefinisce i token, il contenuto si adatta da solo. */
 .buio {
   --fondo: var(--notte);
-  --superficie: #18242e;
-  --inchiostro: #f3f4f2;
-  --tenue: #c9d3da;
-  --sottile: #9fb0bc;
-  --filo: #2a3944;
-  --accento: #9cc7dd;
-  --accento-forte: #ffffff;
-  --accento-tenue: #18242e;
+  --superficie: var(--schermo-rilievo);
+  --inchiostro: #fff;
+  --tenue: #d3dbed;
+  --sottile: var(--schermo-tenue);
+  --filo: var(--schermo-filo);
+  --accento: var(--schermo-accento);
+  --accento-tenue: var(--schermo-rilievo);
   --logo-filtro: brightness(0) invert(1);
   background-color: var(--notte);
   color: var(--inchiostro);

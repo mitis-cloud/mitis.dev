@@ -11,16 +11,16 @@ const { codice, lang = 'yaml', nome } = Astro.props;
 const tema = {
   name: 'mitis',
   type: 'dark' as const,
-  colors: { 'editor.background': '#0f1512', 'editor.foreground': '#e3e6df' },
+  colors: { 'editor.background': '#101725', 'editor.foreground': '#f4f6ff' },
   tokenColors: [
     {
       scope: ['entity.name.tag', 'support.type.property-name', 'keyword', 'entity.name.function'],
-      settings: { foreground: '#53c287' },
+      settings: { foreground: '#97b5ff' },
     },
-    { scope: ['string', 'string.unquoted'], settings: { foreground: '#e3e6df' } },
+    { scope: ['string', 'string.unquoted'], settings: { foreground: '#f4f6ff' } },
     { scope: ['constant.numeric', 'constant.language'], settings: { foreground: '#ffffff', fontStyle: 'bold' } },
-    { scope: ['punctuation'], settings: { foreground: '#8a958d' } },
-    { scope: ['comment'], settings: { foreground: '#8a958d', fontStyle: 'italic' } },
+    { scope: ['punctuation'], settings: { foreground: '#b6bfd5' } },
+    { scope: ['comment'], settings: { foreground: '#b6bfd5', fontStyle: 'italic' } },
   ],
 };
 ---

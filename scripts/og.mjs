@@ -7,16 +7,14 @@ const template = join(here, 'og-template.html');
 const varianti = [
   {
     file: 'og.png',
-    a: 'Riduciamo la spesa cloud',
-    b: 'e sistemiamo l’infrastruttura',
-    c: 'su cui gira il tuo software.',
+    a: 'Il tuo cloud,',
+    b: 'più leggero.',
     s: 'Studio di consulenza cloud · mitis.dev',
   },
   {
     file: 'og-en.png',
-    a: 'We cut cloud spend',
-    b: 'and fix the infrastructure',
-    c: 'your software runs on.',
+    a: 'Your cloud,',
+    b: 'only lighter.',
     s: 'Cloud consulting studio · mitis.dev',
   },
 ];
@@ -37,17 +35,21 @@ const browser = await chromium.launch(
 const page = await browser.newPage({
   viewport: { width: 1200, height: 630 },
   deviceScaleFactor: 1,
+  reducedMotion: 'reduce',
 });
 
 for (const v of varianti) {
   const out = join(here, '..', 'public', v.file);
   await page.goto(`file://${template}`);
   await page.evaluate((v) => {
-    for (const id of ['a', 'b', 'c', 's']) document.getElementById(id).textContent = v[id];
+    for (const id of ['a', 'b', 's']) document.getElementById(id).textContent = v[id];
   }, v);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: out });
   console.log(`scritto ${out}`);
 }
 
+await page.setViewportSize({ width: 180, height: 180 });
+await page.goto(`file://${join(here, '..', 'public', 'favicon.svg')}`);
+await page.screenshot({ path: join(here, '..', 'public', 'apple-touch-icon.png'), omitBackground: true });
 await browser.close();

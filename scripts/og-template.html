@@ -6,12 +6,13 @@
       @font-face {
         font-family: 'Newsreader';
         font-weight: 200 800;
-        src: url('../public/fonts/newsreader-latin-opsz-normal.woff2') format('woff2-variations');
+        font-style: italic;
+        src: url('../public/fonts/newsreader-latin-opsz-italic.woff2');
       }
       @font-face {
         font-family: 'Geist';
         font-weight: 100 900;
-        src: url('../public/fonts/geist-latin-wght-normal.woff2') format('woff2-variations');
+        src: url('../public/fonts/geist-latin-wght-normal.woff2');
       }
       * {
         margin: 0;
@@ -20,49 +21,47 @@
       body {
         width: 1200px;
         height: 630px;
-        color: #f3f4f2;
+        color: #11151f;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 60px 72px 56px;
+        padding: 60px 72px;
         font-family: 'Geist', sans-serif;
-        background:
-          linear-gradient(90deg, rgb(14 24 32 / 0.96) 20%, rgb(14 24 32 / 0.8) 55%, rgb(14 24 32 / 0.25) 100%),
-          url('../public/img/macchina-1200.webp') 60% 50% / cover;
+        background: white url('../public/img/cloud.svg') right 24px center / 600px auto no-repeat;
       }
       .wordmark {
+        display: flex;
+        align-items: center;
+        gap: 0.23em;
         font-size: 44px;
-        font-weight: 700;
-        letter-spacing: -0.04em;
-      }
-      .cursor {
-        display: inline-block;
-        width: 0.13em;
-        height: 0.8em;
-        background: #ff7a1a;
-        margin-left: 0.1em;
-        vertical-align: -0.07em;
+        font-weight: 720;
+        letter-spacing: -0.06em;
       }
       h1 {
-        font-family: 'Newsreader', serif;
-        font-size: 62px;
-        font-weight: 450;
-        letter-spacing: -0.022em;
-        line-height: 1.03;
+        font-size: 100px;
+        font-weight: 560;
+        letter-spacing: -0.059em;
+        line-height: 1.04;
       }
-      h1 span {
+      em {
         display: block;
+        margin-top: 0.035em;
+        color: #2854f5;
+        font-family: 'Newsreader', Georgia, serif;
+        font-weight: 430;
+        font-size: 1.07em;
+        letter-spacing: -0.028em;
       }
-      .sotto {
+      p {
         font-size: 24px;
         font-weight: 500;
-        color: rgb(243 244 242 / 0.9);
+        color: #454e60;
       }
     </style>
   </head>
   <body>
-    <div class="wordmark">mitis<span class="cursor"></span></div>
-    <h1><span id="a"></span><span id="b"></span><span id="c"></span></h1>
-    <div class="sotto" id="s"></div>
+    <div class="wordmark"><img src="../public/marchio.svg" width="55" alt="" />mitis</div>
+    <h1><span id="a"></span><em id="b"></em></h1>
+    <p id="s"></p>
   </body>
 </html>

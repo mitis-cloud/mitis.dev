@@ -8,6 +8,7 @@ import { linguaDi, via } from '../i18n';
 interface Props {
   meta: { titolo: string; descrizione: string };
   briciola: string;
+  disegno: 'finops' | 'kubernetes' | 'devops';
   occhiello: string;
   titolo: string;
   sommario: string;
@@ -38,7 +39,7 @@ const ld = [
 ---
 
 <Base titolo={p.meta.titolo} descrizione={p.meta.descrizione} briciola={p.briciola} ld={ld}>
-  <Testata briciola={p.briciola} occhiello={p.occhiello} titolo={p.titolo} sommario={p.sommario} />
+  <Testata briciola={p.briciola} disegno={p.disegno} titolo={p.titolo} sommario={p.sommario} />
 
   <Sezione occhiello={t.quando} titolo={p.quando.titolo}>
     <ul class="grid gap-x-16 md:grid-cols-2">
