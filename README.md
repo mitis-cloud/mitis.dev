@@ -1,3 +1,10 @@
+<a href="https://mitis.dev/en/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">
+    <img src="docs/assets/banner-light.png" width="100%" alt="mitis — Your cloud, only lighter.">
+  </picture>
+</a>
+
 # mitis.dev
 
 The mitis website: a cloud consulting studio (cost reduction, Kubernetes
